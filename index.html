@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HuilesEssentielles.fr - Votre Boutique d'Huiles Naturelles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234CAF50" width="1200" height="600"/><circle fill="%23ffffff" opacity="0.1" cx="200" cy="200" r="150"/><circle fill="%23ffffff" opacity="0.05" cx="1000" cy="400" r="200"/><path fill="%23ffffff" opacity="0.1" d="M300 500 Q 500 450 700 500 Q 900 550 1100 500"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #FF6B35;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,107,53,0.4);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #45a049;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+        }
+
+        .cart-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-cart {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🌿 HuilesEssentielles.fr</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#produits">Produits</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="openCart()">🛒 <span id="cart-count">0</span></div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Huiles Essentielles Pures</h1>
+            <p>100% naturelles, biologiques et thérapeutiques</p>
+            <a href="#produits" class="cta-button">Découvrir nos huiles</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produits" class="products">
+        <h2 class="section-title">Nos Huiles Essentielles</h2>
+        <div class="products-grid">
+            <!-- Lavande -->
+            <div class="product-card" data-product='{"id":1,"name":"Huile Essentielle Lavande","price":19.90,"image":"lavande"}'>
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBmaWxsPSIjOUI4M0JGIiBvcGFjaXR5PSIwLjgiIGN4PSIxNTAiIGN5PSIxMDAiIHI9IjYwIi8+CiAgPGNpcmNsZSBmaWxsPSIjN0E3OTlFIiBvcGFjaXR5PSIwLjkiIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjQwIi8+CiAgPGNpcmNsZSBmaWxsPSIjNjY3NTlEIiBvcGFjaXR5PSIwLjciIGN4PSIxODAiIGN5PSIxNDAiIHI9IjMwIi8+CiAgPHBhdGggZD0iTTExMCAyMDBRMzAwIDE4MCAyODAgMjAwIiBzdHJva2U9IiM1NTYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogIDx0ZXh0IHg9IjE1MCIgeT0iMjMwIiBmaWxsPSIjMzMzIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkxhdmFuZGU8L3RleHQ+Cjwvc3ZnPg==" class="product-image" alt="Huile de Lavande">
+                <div class="product-info">
+                    <h3 class="product-title">Huile Essentielle Lavande</h3>
+                    <div class="product-price">19,90€</div>
+                    <p class="product-description">Apaisante, relaxante. Idéale pour le sommeil et le stress.</p>
+                    <button class="add-to-cart" onclick="addToCart(this)">Ajouter au panier</button>
+                </div>
+            </div>
+
+            <!-- Eucalyptus -->
+            <div class="product-card" data-product='{"id":2,"name":"Huile Essentielle Eucalyptus","price":16.50,"image":"eucalyptus"}'>
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjBGMEYwIi8+CiAgPGVsbGlwc2UgZmlsbD0iIzJFQTlBRiIgb3BhY2l0eT0iMC44NSIgY3g9IjE1MCIgY3k9IjgwIiByeD0iNzUiIHJ5PSI0NSIvPgogIDxlbGxpcHNlIGZpbGw9IiMxQ0I4QjgiIG9wYWNpdHk9IjAuOSIgY3g9IjEyMCIgY3k9IjEyMCIgcmp4PSI2MCIgcnk9IjM1Ii8+CiAgPGVsbGlwc2UgZmlsbD0iIzBCOTg2RiIgb3BhY2l0eT0iMC43NSIgY3g9IjE4MCIgY3k9IjE1MCIgcmp4PSI1MCIgcnk9IjI1Ii8+CiAgPHBhdGggZD0iTTUwIDIwMEw3NSAxNzBRMTUwIDE2NSAyMDAgMTgwUTI1MCAxOTAgMjUwIDIxMCIgc3Ryb2tlPSIjMEI5ODZGIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KICA8dGV4dCB4PSIxNTAiIHk9IjIzMCIgZmlsbD0iIzMzMyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FdWNhbHlwdHVzPC90ZXh0Pgo8L3N2Zz4=" class="product-image" alt="Huile d'Eucalyptus">
+                <div class="product-info">
+                    <h3 class="product-title">Huile Essentielle Eucalyptus</h3>
+                    <div class="product-price">16,50€</div>
+                    <p class="product-description">Décongestionnante respiratoire. Parfaite pour les voies respiratoires.</p>
+                    <button class="add-to-cart" onclick="addToCart(this)">Ajouter au panier</button>
+                </div>
+            </div>
+
+            <!-- Menthe Poivrée -->
+            <div class="product-card" data-product='{"id":3,"name":"Huile Essentielle Menthe Poivrée","price":18.90,"image":"menthe"}'>
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRTdGRjJFIi8+CiAgPGNpcmNsZSBmaWxsPSIjNTlEMThDIiBvcGFjaXR5PSIwLjgiIGN4PSIxNDAiIGN5PSI5MCIgcj0iNjUiLz4KICA8Y2lyY2xlIGZpbGw9IiM0MkJFMkMiIG9wYWNpdHk9IjAuOSIgY3g9IjE2MCIgY3k9IjEzMCIgcj0iNDUiLz4KICA8Y2lyY2xlIGZpbGw9IiMyQUFCM0MiIG9wYWNpdHk9IjAuNzUiIGN4PSIxOTAiIGN5PSIxNjAiIHI9IjM1Ii8+CiAgPHBhdGggZD0iTTgwIDE4MEw5MCAxNjBRMTIwIDE1NSAxNTAgMTYwUTIwMCAxNjUgMjIwIDE3NVExOTAgMjAwIDE1MCAyMTAiIHN0cm9rZT0iIzI5QTlCQSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHRleHQgeD0iMTUwIiB5PSIyMzAiIGZpbGw9IiMzMzMiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TWVudGhlIFBvaXZyZWU8L3RleHQ+Cjwvc3ZnPg==" class="product-image" alt="Huile de Menthe Poivrée">
+                <div class="product-info">
+                    <h3 class="product-title">Huile Essentielle Menthe Poivrée</h3>
+                    <div class="product-price">18,90€</div>
+                    <p class="product-description">Tonifiante, rafraîchissante. Idéale pour la concentration.</p>
+                    <button class="add-to-cart" onclick="addToCart(this)">Ajouter au panier</button>
+                </div>
+            </div>
+
+            <!-- Tea Tree -->
+            <div class="product-card" data-product='{"id":4,"name":"Huile Essentielle Tea Tree","price":22.50,"image":"tea-tree"}'>
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBmaWxsPSIjRkZCMjJCIiBvcGF
+                  9CIiIGN4PSIxNTAiIGN5PSIxMDAiIHI9IjYwIi8+CiAgPGNpcmNsZSBmaWxsPSIjRkE5NzM4IiBvcGFjaXR5PSIwLjkiIGN4PSIxMjAiIGN5PSIxMjAiIHI9IjQwIi8+CiAgPGNpcmNsZSBmaWxsPSIjRTc4NTI2IiBvcGFjaXR5PSIwLjgiIGN4PSIxODAiIGN5PSIxNDAiIHI9IjMwIi8+CiAgPHBhdGggZD0iTTExMCAyMDBRMzAwIDE4MCAyODAgMjAwIiBzdHJva2U9IiNGRjcyMkIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgogIDx0ZXh0IHg9IjE1MCIgeT0iMjMwIiBmaWxsPSIjMzMzIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRlYSBUcmVlPC90ZXh0Pgo8L3N2Zz4=" class="product-image" alt="Huile Tea Tree">
+                <div class="product-info">
+                    <h3 class="product-title">Huile Essentielle Tea Tree</h3>
+                    <div class="product-price">22,50€</div>
+                    <p class="product-description">Antibactérienne, antifongique. Parfaite pour la peau.</p>
+                    <button class="add-to-cart" onclick="addToCart(this)">Ajouter au panier</button>
+                </div>
+            </div>
+
+            <!-- Citron -->
+            <div class="product-card" data-product='{"id":5,"name":"Huile Essentielle Citron","price":14.90,"image":"citron"}'>
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGVsbGlwc2UgZmlsbD0iI0ZGQjYwMCIgb3BhY2l0eT0iMC44NSIgY3g9IjE1MCIgY3k9IjEwMCIgcmp4PSI4MCIgcnk9IjYwIi8+CiAgPGVsbGlwc2UgZmlsbD0iI0ZGQTAwMCIgb3BhY2l0eT0iMC45IiBjeD0iMTMwIiBjeT0iMTMwIiByeD0iNTAiIHJ5PSIzNSIvPgogIDxlbGxpcHNlIGZpbGw9IiNGRjgwMDAiIG9wYWNpdHk9IjAuNzUiIGN4PSIxNzAiIGN5PSIxNjAiIHJ4PSI0MCIgcnk9IjI1Ii8+CiAgPHBhdGggZD0iTTUwIDE4MEw4MCAxNjBRMTUwIDE1NSAyMDAgMTYwUSAyNTAgMTY1IDI1MCAxODAiIHN0cm9rZT0iI0ZGQjYwMCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CiAgPHRleHQgeD0iMTUwIiB5PSIyMzAiIGZpbGw9IiMzMzMiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q2l0cm9uPC90ZXh0Pgo8L3N2Zz4=" class="product-image" alt="Huile de Citron">
+                <div class="product-info">
+                    <h3 class="product-title">Huile Essentielle Citron</h3>
+                    <div class="product-price">14,90€</div>
+                    <p class="product-description">Purifiante, énergisante. Idéale pour le nettoyage.</p>
+                    <button class="add-to-cart" onclick="addToCart(this)">Ajouter au panier</button>
+                </div>
+            </div>
+
+            <!-- Romarin -->
+            <div class="product-card" data-product='{"id":6,"name":"Huile Essentielle Romarin","price":17.90,"image":"romarin"}'>
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkZGRkZGIi8+CiAgPGNpcmNsZSBmaWxsPSIjOEM5QTU2IiBvcGFjaXR5PSIwLjgiIGN4PSIxNTAiIGN5PSI5MCIgcj0iNjAiLz4KICA8Y2lyY2xlIGZpbGw9IiM3MkE0NDgiIG9wYWNpdHk9IjAuOSIgY3g9IjEyMCIgY3k9IjEyMCIgcj0iNDAiLz4KICA8Y2lyY2xlIGZpbGw9IiM1QTlFMzkiIG9wYWNpdHk9IjAuNzUiIGN4PSIxODAiIGN5PSIxNTAiIHI9IjM1Ii8+CiAgPHBhdGggZD0iTTkwIDE4MEwxMjAgMTYwSDE1MFYxODBaTTE4MCAxNjBMMjAwIDE4MFYyMDBaIiBmaWxsPSIjN0JBNTRGIi8+CiAgPHRleHQgeD0iMTUwIiB5PSIyMzAiIGZpbGw9IiMzMzMiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Um9tYXJpbiA8L3RleHQ+Cjwvc3ZnPg==" class="product-image" alt="Huile de Romarin">
+                <div class="product-info">
+                    <h3 class="product-title">Huile Essentielle Romarin</h3>
+                    <div class="product-price">17,90€</div>
+                    <p class="product-description">Stimulante, mémoire. Parfaite pour la concentration.</p>
+                    <button class="add-to-cart" onclick="addToCart(this)">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="closeCart()">&times;</span>
+            <h2>Votre Panier <span id="modal-cart-count">(0)</span></h2>
+            <div id="cart-items"></div>
+            <div style="margin-top: 2rem; text-align: right;">
+                <h3>Total: <span id="cart-total">0,00€</span></h3>
+                <button style="background: #FF6B35; color: white; border: none; padding: 1rem 2rem; border-radius: 10px; font-size: 1.1rem; cursor: pointer;" onclick="checkout()">Passer la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h3>🌿 HuilesEssentielles.fr</h3>
+            <p>Livraison gratuite dès 50€ • Satisfait ou remboursé</p>
+            <p>&copy; 2024 HuilesEssentielles.fr - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        // Add to cart function
+        function addToCart(button) {
+            const card = button.closest('.product-card');
+            const productData = JSON.parse(card.dataset.product);
+            
+            const existingItem = cart.find(item => item.id === productData.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...productData, quantity: 1 });
+            }
+            
+            updateCartCount();
+            showNotification(`${productData.name} ajouté au panier !`);
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('modal-cart-count').textContent = `(${totalItems})`;
+        }
+
+        // Open cart
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'block';
+            displayCartItems();
+        }
+
+        // Close cart
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Display cart items
+        function displayCartItems() {
+            const cartItems = document.getElementById('cart-items');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Votre panier est vide</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #eee;">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>${item.price.toFixed(2)}€ x ${item.quantity}</p>
+                        </div>
+                        <div>
+                            <button onclick="removeFromCart(${item.id})" style="background: #ff4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Supprimer</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('cart-total').textContent = `${total.toFixed(2)}€`;
+        }
+
+        // Remove from cart
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartCount();
+            displayCartItems();
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+            alert('Merci pour votre commande ! 🎉\nRedirection vers le paiement...');
+            cart = [];
+            updateCartCount();
+            closeCart();
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #4CAF50;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize
+        updateCartCount();
+    </script>
+</body>
+</html>
